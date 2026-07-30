@@ -1,188 +1,55 @@
-# Sales-Data-Analysis
-Sales Data Analysis using Pandas
-Day 1 - Dataset Understanding
+# Sales Data Analysis using Pandas
 
-Objective
+A complete data analytics project analyzing retail sales performance using the Sample Superstore dataset — covering data cleaning, feature engineering, exploratory analysis, advanced Pandas techniques, visualizations, and business insights.
 
-The objective of Day 1 is to understand the structure of the dataset before performing any analysis. Understanding the data is the first step in every Data Analytics project because incorrect assumptions about the dataset can lead to inaccurate analysis and business decisions.
-
-The goal is to:
-
-Load the dataset successfully.
-Explore its structure.
-Understand each column.
-Identify data types.
-Examine statistical properties.
-Verify whether the dataset is ready for analysis.
-Dataset Information
-
-Dataset Name:
-Sample Superstore
-
-Domain:
-Retail Sales
-
-Dataset Type:
-Structured CSV Dataset
-
-Business Context
+## Business Context
 
 A retail company wants to analyze its sales performance across different regions, customer segments, and product categories to improve profitability and make data-driven business decisions.
 
-Libraries Used
-import pandas as pd
-Tasks Performed
-1. Importing Pandas
-import pandas as pd
-Purpose
+## Dataset
 
-Pandas is the most widely used Python library for data manipulation and analysis. It provides DataFrame and Series objects that allow efficient handling of structured datasets.
+**Name:** Sample Superstore
+**Domain:** Retail Sales
+**Type:** Structured CSV Dataset
 
-2. Loading the Dataset
-df = pd.read_csv("Sample - Superstore.csv", encoding="latin1")
-Purpose
+Contains order details, customer information, product details, geographic data, and business metrics (Sales, Quantity, Discount, Profit).
 
-Loaded the Superstore dataset into a Pandas DataFrame for analysis.
+## Key Findings
 
-Challenge Faced
+**1. Discount-Driven Losses in Central Region (Furniture)**
+Central region's Furniture category was the only Region+Category combination showing a loss (-$2,871), driven by consistently high discount rates (30-60%) on those orders. A dataset-wide scatter plot confirmed profit declines sharply once discount exceeds 50%.
+*Recommendation:* Cap discounts at 20-30%, especially for Furniture in Central, and review why this region's discounting differs from others.
 
-Initially, the dataset could not be loaded because of:
+**2. Regional Performance Gap**
+West region generates $108,418 in profit versus Central's $39,706 — nearly 2.7x lower. Part of this gap is explained by the Furniture-discount issue above, though it's worth investigating whether Central's broader sales practices also differ from other regions.
 
-Incorrect file path
-Different folder locations
-Unicode encoding error
-Solution
-Verified the current working directory.
-Checked available files using os.listdir().
-Used the appropriate encoding (latin1) to successfully load the dataset.
-Learning
+**3. Outlier Order**
+The highest single order ($22,638.48) is ~100x the average order value ($229.86). Worth investigating individually (bulk purchase vs. data entry error), since such outliers can distort average-based metrics.
 
-In real-world projects, loading the data correctly is often the first challenge. File paths and encodings must always be verified before starting the analysis.
+## Project Workflow
 
-3. Viewing First Five Records
-df.head()
-Purpose
+**Data Understanding** — Explored dataset structure using `head()`, `tail()`, `sample()`, `shape`, `columns`, `info()`, `describe()`, and `dtypes` to understand the data before any analysis.
 
-Displays the first five rows of the dataset.
+**Data Cleaning** — Checked for missing values (none found) and duplicate rows (none found). Converted `Order Date` and `Ship Date` from object to datetime type to enable time-based analysis.
 
-Observation
-Verified that the dataset loaded correctly.
-Understood the structure of the columns.
-Confirmed that each row represents a customer order.
-4. Viewing Last Five Records
-df.tail()
-Purpose
+**Feature Engineering** — Created new columns: `Shipping Days` (Ship Date − Order Date), `Order Month`/`Order Year` (extracted from Order Date), `Profit Margin` (Profit ÷ Sales), `Sales Category` and `Profit Category` (Low/Medium/High bins using `pd.cut()`).
 
-Displays the last five rows of the dataset.
+**Exploratory Data Analysis** — Calculated total revenue ($2.3M), average and highest order values, best and worst-selling products by quantity, and highest-profit vs loss-making products. Identified that popularity (units sold) doesn't necessarily correlate with profitability.
 
-Observation
-Verified that the dataset is complete.
-Confirmed there were no unexpected records at the end of the dataset.
-5. Random Sampling
-df.sample(5)
-Purpose
+**Advanced Pandas** — Used `pivot_table()` to break down Profit by Region and Category simultaneously, `apply()`/`lambda` to create a simple Profit/Loss label per order, and `query()` to filter and confirm the discount-loss pattern at the individual order level.
 
-Displays five random records.
+**Visualizations** — Built a bar chart (Profit by Region), scatter plot (Discount vs Profit — the strongest visual evidence of the discount-loss relationship), heatmap (Region × Category Profit), bar chart (Sales Category distribution), and line chart (Yearly Sales Trend, showing consistent growth from 2015-2017).
 
-Observation
-Random sampling helps verify that data appears consistent across the dataset.
-Useful for quickly inspecting data quality.
-6. Dataset Dimensions
-df.shape
-Purpose
+**Business Insights** — Synthesized the three key findings above, each with a specific, actionable recommendation.
 
-Returns the number of rows and columns.
+## Tools Used
 
-Observation
-The dataset contains thousands of sales records.
-It includes multiple business-related attributes such as customer details, products, regions, sales, discounts, and profit.
-7. Column Names
-df.columns
-Purpose
+Python, Pandas, Matplotlib, Seaborn, Jupyter Notebook
 
-Displays all column names.
+## Files
 
-Observation
+- `Sales_Analysis.ipynb` — full analysis notebook with code, documentation, and visualizations
+- `Sample - Superstore.csv` — dataset
 
-The dataset contains information related to:
-
-Customer Details
-Product Information
-Shipping Details
-Sales Information
-Geographic Information
-8. Dataset Information
-df.info()
-Purpose
-
-Provides an overview of the dataset.
-
-Observation
-
-This function helped identify:
-
-Number of records
-Number of columns
-Data types
-Memory usage
-Missing values
-
-This is one of the most important functions used before data cleaning.
-
-9. Statistical Summary
-df.describe()
-Purpose
-
-Provides descriptive statistics for numerical columns.
-
-Observation
-
-The summary includes:
-
-Mean
-Standard Deviation
-Minimum Value
-Maximum Value
-Quartiles (25%, 50%, 75%)
-
-These statistics provide a quick understanding of the distribution of sales, quantity, discount, and profit.
-
-10. Data Types
-df.dtypes
-Purpose
-
-Displays the data type of each column.
-Numerical columns are used for mathematical analysis.
-Categorical columns are used for grouping and filtering.
-Date columns should be converted to datetime format for time-series analysis.
-
-Skills Practiced
-Importing libraries
-Reading CSV files
-Working with file paths
-Handling encoding errors
-Exploring datasets
-Understanding DataFrames
-Identifying data types
-Basic descriptive analysis
-
-Key Learnings
-Always verify the dataset before starting analysis.
-Never assume the file path is correct; check the working directory first.
-Encoding issues are common with CSV files and can often be solved using latin1 or cp1252.
-Exploratory Data Analysis begins with understanding the dataset, not with plotting charts.
-Writing observations after each step makes the notebook more professional and easier to explain during interviews.
-Conclusion
-
-Day 1 focused on understanding the Superstore dataset and preparing it for analysis. The dataset was successfully loaded after resolving file path and encoding issues. Basic exploration confirmed the dataset structure, column information, statistical properties, and data types. This foundation ensures that subsequent stages—data cleaning, feature engineering, exploratory analysis, and visualization—can be performed accurately.
-
-Next Steps (Day 2)
-
-The next phase will focus on Data Cleaning, including:
-
-Checking missing values
-Identifying duplicate records
-Converting date columns to datetime
-Exploring unique values
-Validating data quality
-Preparing the dataset for analysis
+---
+*Part of my Data Science placement preparation portfolio.*
