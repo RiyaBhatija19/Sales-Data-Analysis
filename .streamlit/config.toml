@@ -1,0 +1,7 @@
+[theme]
+base="light"
+primaryColor="#1c83e1"              # Blue accent for buttons and highlights
+backgroundColor="#DCEEFF"           # Softer light blue background
+secondaryBackgroundColor="#FFFFFF"  # White sidebar for clarity
+textColor="#0E1117"                 # Dark grey text (easy to read)
+font="sans serif"
